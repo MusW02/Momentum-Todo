@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Accessible todo list with priorities, due dates, drag and drop, and offline persistence." />
+    <title>Momentum Todo</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function applyInitialTheme() {
+        try {
+          var raw = localStorage.getItem("todo-app:settings");
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === "light" || parsed.theme === "dark")) {
+            document.documentElement.setAttribute("data-theme", parsed.theme);
+          }
+        } catch (_error) {
+          // Ignore early theme read errors and continue with default.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Plan with clarity</p>
+        <h1>Momentum Todo</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="btn btn-secondary" type="button" aria-label="Toggle light or dark mode">Theme</button>
+        <button id="notifyPermissionBtn" class="btn btn-secondary" type="button" aria-label="Enable browser notifications">Notifications</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-shell" aria-label="Todo application">
+      <section class="panel panel-form" aria-labelledby="createTodoHeading">
+        <h2 id="createTodoHeading">New Task</h2>
+        <form id="todoForm" novalidate>
+          <div class="field">
+            <label for="todoTitle">Title</label>
+            <input id="todoTitle" name="title" type="text" maxlength="120" required aria-describedby="titleHelp" />
+            <small id="titleHelp">Keep it short and actionable.</small>
+          </div>
+
+          <div class="field">
+            <label for="todoDescription">Details</label>
+            <textarea id="todoDescription" name="description" rows="3" maxlength="600"></textarea>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="todoPriority">Priority</label>
+              <select id="todoPriority" name="priority" aria-label="Task priority">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="todoDueDate">Due date</label>
+              <input id="todoDueDate" name="dueDate" type="date" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="todoRecurrence">Recurrence</label>
+              <select id="todoRecurrence" name="recurrence" aria-label="Recurrence pattern">
+                <option value="none" selected>None</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="todoReminder">Reminder (minutes before)</label>
+              <select id="todoReminder" name="reminderMinutes" aria-label="Reminder minutes before due date">
+                <option value="0" selected>No reminder</option>
+                <option value="15">15 min</option>
+                <option value="30">30 min</option>
+                <option value="60">1 hour</option>
+                <option value="1440">1 day</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Add Task</button>
+            <button class="btn btn-secondary" type="reset">Reset</button>
+          </div>
+          <p id="formError" class="form-error" role="alert" aria-live="assertive"></p>
+        </form>
+      </section>
+
+      <section class="panel panel-list" aria-labelledby="taskListHeading">
+        <div class="toolbar" role="region" aria-label="Search and filtering controls">
+          <h2 id="taskListHeading">Tasks</h2>
+          <div class="toolbar-row">
+            <label class="visually-hidden" for="searchInput">Search tasks</label>
+            <input id="searchInput" type="search" placeholder="Search by title or details" aria-label="Search tasks" />
+
+            <label class="visually-hidden" for="statusFilter">Filter by status</label>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All</option>
+              <option value="active" selected>Active</option>
+              <option value="completed">Completed</option>
+            </select>
+
+            <label class="visually-hidden" for="priorityFilter">Filter by priority</label>
+            <select id="priorityFilter" aria-label="Filter by priority">
+              <option value="all" selected>All priorities</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+
+            <label class="visually-hidden" for="sortBy">Sort tasks by</label>
+            <select id="sortBy" aria-label="Sort tasks by">
+              <option value="order" selected>Custom order</option>
+              <option value="dueDate">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="createdAt">Created</option>
+            </select>
+          </div>
+
+          <div class="toolbar-row toolbar-row-actions">
+            <button id="clearCompletedBtn" class="btn btn-secondary" type="button">Clear Completed</button>
+            <button id="exportBtn" class="btn btn-secondary" type="button">Export</button>
+            <button id="importBtn" class="btn btn-secondary" type="button">Import</button>
+            <input id="importInput" type="file" accept="application/json" class="visually-hidden" />
+          </div>
+        </div>
+
+        <div class="stats" aria-live="polite" aria-atomic="true" id="statsRegion"></div>
+
+        <ul id="todoList" class="todo-list" aria-label="Todo items"></ul>
+
+        <p id="emptyState" class="empty-state" hidden>No tasks match your current filters.</p>
+      </section>
+    </main>
+
+    <dialog id="editDialog" aria-labelledby="editDialogHeading">
+      <form id="editForm" method="dialog" class="dialog-form">
+        <h2 id="editDialogHeading">Edit Task</h2>
+
+        <div class="field">
+          <label for="editTitle">Title</label>
+          <input id="editTitle" name="title" type="text" maxlength="120" required />
+        </div>
+
+        <div class="field">
+          <label for="editDescription">Details</label>
+          <textarea id="editDescription" name="description" rows="3" maxlength="600"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="editPriority">Priority</label>
+            <select id="editPriority" name="priority">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editDueDate">Due date</label>
+            <input id="editDueDate" name="dueDate" type="date" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="liveRegion" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

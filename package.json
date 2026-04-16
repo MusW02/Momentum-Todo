@@ -1,0 +1,11 @@
+{
+  "name": "todo-web-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "test": "node -e \"console.log('No automated tests configured yet.')\""
+  }
+}

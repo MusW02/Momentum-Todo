@@ -1,0 +1,400 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1418;
+  --bg-elev: #182027;
+  --bg-accent: #1f2b34;
+  --text: #e6eef4;
+  --text-dim: #9eb1c2;
+  --primary: #2dbf9f;
+  --primary-strong: #1aa181;
+  --danger: #dd6b5d;
+  --warning: #e9a84e;
+  --ring: #f7d27d;
+  --border: #2b3b47;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f7;
+  --bg-elev: #ffffff;
+  --bg-accent: #eef3f5;
+  --text: #17212b;
+  --text-dim: #526272;
+  --primary: #117c7f;
+  --primary-strong: #0e6466;
+  --danger: #c24f43;
+  --warning: #b77310;
+  --ring: #3c92ff;
+  --border: #d2dde5;
+  --shadow: 0 14px 34px rgba(26, 43, 58, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  background: radial-gradient(circle at 10% 10%, #22404f 0%, var(--bg) 42%);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100%;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.3rem, 2vw + 1rem, 2.1rem);
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.app-shell {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 2fr);
+  align-items: start;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--bg-elev), var(--bg-accent));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.62rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+small {
+  color: var(--text-dim);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  min-height: 44px;
+  padding: 0.52rem 0.75rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.toolbar {
+  margin-bottom: 0.8rem;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+}
+
+.toolbar-row input,
+.toolbar-row select {
+  min-width: 160px;
+}
+
+.stats {
+  display: flex;
+  gap: 0.85rem;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.todo-item {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-elev) 82%, #000 18%);
+  border-radius: 0.85rem;
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem;
+  align-items: start;
+}
+
+.todo-item.dragging {
+  opacity: 0.5;
+}
+
+.todo-item.drag-over {
+  border-color: var(--primary);
+}
+
+.todo-main {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.todo-title-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.todo-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.todo-description {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.todo-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 0.2rem 0.58rem;
+  border: 1px solid var(--border);
+}
+
+.priority-high {
+  color: #fff;
+  background: #9d2f35;
+}
+
+.priority-medium {
+  color: #1f1400;
+  background: #f4c45b;
+}
+
+.priority-low {
+  color: #0f2d23;
+  background: #78d9b7;
+}
+
+.due-overdue {
+  color: #fff;
+  background: #b33f32;
+}
+
+.completed .todo-title {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.todo-actions {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.drag-handle {
+  cursor: grab;
+}
+
+.form-error {
+  color: var(--danger);
+  min-height: 1.2rem;
+  margin: 0.4rem 0 0;
+}
+
+.empty-state {
+  color: var(--text-dim);
+  font-style: italic;
+  margin: 0.8rem 0;
+}
+
+dialog {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: 0.9rem;
+  width: min(520px, 92vw);
+}
+
+dialog::backdrop {
+  background: rgba(6, 11, 14, 0.68);
+}
+
+.dialog-form {
+  padding: 0.4rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .todo-actions {
+    grid-column: span 2;
+    grid-template-columns: repeat(5, auto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

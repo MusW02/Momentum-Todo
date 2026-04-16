@@ -1,0 +1,37 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Coverage and build output
+coverage/
+dist/
+build/
+tmp/
+temp/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Desktop.ini
+
+# Dependency and package manager caches
+.npm/
+.pnpm-store/
+
+# Optional lock from other package managers (keeping npm usage clean)
+yarn.lock
+pnpm-lock.yaml
